@@ -1,0 +1,169 @@
+<Window x:Class="NotchIsland.App.Views.IslandWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:skia="clr-namespace:SkiaSharp.Views.WPF;assembly=SkiaSharp.Views.WPF"
+        Title="Mac Island"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        AllowDrop="True"
+        Width="960"
+        Height="660">
+    <Grid x:Name="RootGrid" Background="Transparent" ClipToBounds="False">
+        <!-- Live SkiaSharp Island/Notch Surface -->
+        <skia:SKElement x:Name="SurfaceCanvas"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        IsHitTestVisible="False" />
+
+        <!-- Interactive Hit/Content Container positioned & clipped inside the morphed island bounds -->
+        <Border x:Name="InteractiveShell"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Background="#01000000"
+                ClipToBounds="True">
+            <Grid>
+                <!-- Invisible resting pill hit-target (for hover, click, wheel, drag-over) -->
+                <Border x:Name="RestingHitArea"
+                        Background="#01000000"
+                        Cursor="Hand" />
+
+                <!-- Smart Incoming Windows Notification Banner Overlay -->
+                <Grid x:Name="NotificationBannerOverlay"
+                      Visibility="Collapsed"
+                      Margin="11,6,11,6"
+                      Cursor="Hand">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border x:Name="BannerIconBadge"
+                            Grid.Column="0"
+                            Width="32"
+                            Height="32"
+                            CornerRadius="9"
+                            Background="#0A84FF"
+                            Margin="0,0,9,0"
+                            VerticalAlignment="Center">
+                        <TextBlock x:Name="BannerIconText"
+                                   Text="M"
+                                   Foreground="White"
+                                   FontSize="13.5"
+                                   FontWeight="Bold"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <DockPanel>
+                            <TextBlock x:Name="BannerAppName"
+                                       Text="System"
+                                       Foreground="#9A9AA6"
+                                       FontSize="10.5"
+                                       FontWeight="SemiBold"
+                                       DockPanel.Dock="Left" />
+                            <TextBlock x:Name="BannerTime"
+                                       Text="now"
+                                       Foreground="#82828E"
+                                       FontSize="10"
+                                       Margin="6,0,0,0"
+                                       DockPanel.Dock="Left" />
+                            <Border x:Name="BannerGroupPill"
+                                    Visibility="Collapsed"
+                                    Background="#2EFFFFFF"
+                                    CornerRadius="6"
+                                    Padding="4,1"
+                                    Margin="6,0,0,0"
+                                    DockPanel.Dock="Left">
+                                <TextBlock x:Name="BannerGroupText"
+                                           Text="+2"
+                                           Foreground="White"
+                                           FontSize="9.5"
+                                           FontWeight="Bold" />
+                            </Border>
+                        </DockPanel>
+                        <TextBlock x:Name="BannerTitle"
+                                   Text="Notification"
+                                   Foreground="White"
+                                   FontSize="12.5"
+                                   FontWeight="Bold"
+                                   TextTrimming="CharacterEllipsis"
+                                   Margin="0,1,0,0" />
+                        <TextBlock x:Name="BannerBody"
+                                   Text=""
+                                   Foreground="#B8B8C4"
+                                   FontSize="11.5"
+                                   TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+
+                    <Button x:Name="BannerDismissBtn"
+                            Grid.Column="2"
+                            Style="{StaticResource IconButtonStyle}"
+                            Padding="5"
+                            VerticalAlignment="Center"
+                            Margin="6,0,0,0"
+                            ToolTip="Dismiss notification">
+                        <TextBlock Text="✕" Foreground="#A4A4AE" FontSize="11" />
+                    </Button>
+                </Grid>
+
+                <!-- Expanded Interactive Card Chrome (Compact 28 DIP Toolbar + Active Tab Content) -->
+                <Grid x:Name="ExpandedContainer"
+                      Visibility="Collapsed"
+                      Opacity="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition x:Name="TopNavRowDef" Height="28" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Compact Toolbar: Left-aligned Module Icons + Divider + Gear + Close | Far-right Round Palette Button -->
+                    <Grid Grid.Row="0" Margin="12,3,12,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel x:Name="TopTabStrip"
+                                    Grid.Column="0"
+                                    Orientation="Horizontal"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center" />
+
+                        <Button x:Name="QuickPaletteBtn"
+                                Grid.Column="1"
+                                Style="{StaticResource IconButtonStyle}"
+                                Width="26"
+                                Height="26"
+                                Margin="4,0,0,0"
+                                VerticalAlignment="Center"
+                                ToolTip="Surface &amp; music background" />
+                    </Grid>
+
+                    <!-- Active Tab Content Host -->
+                    <ContentPresenter x:Name="TabContentHost"
+                                      Grid.Row="1" />
+
+                    <!-- Inline 11-Surface Quick Palette Overlay Drawer -->
+                    <Border x:Name="QuickPaletteOverlay"
+                            Grid.Row="1"
+                            Visibility="Collapsed"
+                            Background="#E814151A"
+                            BorderBrush="#2EFFFFFF"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Margin="12,2,12,8"
+                            Padding="10,8,10,8"
+                            VerticalAlignment="Top">
+                        <StackPanel x:Name="QuickPaletteContent" />
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
